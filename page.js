@@ -14,7 +14,7 @@ if (location.protocol === 'file:') tongue.href += 'index.html'; // page ouverte 
 tongue.onclick = () => { try { localStorage.setItem('langue', tongue.hreflang); } catch {} tongue.hash = location.hash; };
 
 // La note et le fichier : l’élastique se tire à la souris, au doigt ou au clavier.
-const duo = $('.duo'), elastic = $('.elastic'), sides = $$('.seg button');
+const duo = $('.duo'), elastic = $('.elastic'), sides = $$('.seg [data-x]');
 let x = 50;
 function pull(to, glide) {
   x = Math.max(0, Math.min(100, to));
@@ -41,6 +41,13 @@ $$('.note [role=checkbox]').forEach((box, line) => box.onclick = () => {
   box.setAttribute('aria-checked', on);
   box.classList.toggle('turned'); // montre la même ligne, filmée dans l’autre état
   $$('.file em')[line].textContent = on ? '[x]' : '[ ]';
+});
+
+// La mémoire de chaque app, pour un, trois ou cinq onglets.
+const counts = $$('.versus [data-tabs]');
+counts.forEach(b => b.onclick = () => {
+  counts.forEach(one => one.setAttribute('aria-pressed', one === b));
+  $$('.versus [data-mo]').forEach(n => { n.textContent = n.dataset.mo.split(' ')[b.dataset.tabs]; n.closest('div').style.setProperty('--v', n.textContent); });
 });
 
 // Un titre repliable se comporte comme dans Point : la flèche ou ⌘↩ l’ouvre et le ferme, Retour sur le titre l’ouvre et l’on écrit dedans.

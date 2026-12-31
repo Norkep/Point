@@ -226,6 +226,24 @@ html:not(.js) .pause{display:none}
 .panel{aspect-ratio:1/1;border-radius:var(--r);overflow:clip;padding:clamp(28px,4.4vw,60px) clamp(28px,6vw,84px) 0;background:linear-gradient(165deg,#ffd9b0,#ffb469)}
 .panel img{width:100%;border-radius:clamp(12px,1.4vw,18px);box-shadow:0 0 0 1px rgb(42 16 6/.12),0 24px 60px -12px rgb(42 16 6/.45)}
 
+/* Les onglets : la mémoire mesurée, app par app. Les barres partent de zéro et sont à la même échelle. */
+.versus{max-width:980px;margin-inline:auto}
+.versus dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 9em;align-items:center;gap:8px clamp(16px,2.4vw,32px);padding:clamp(22px,2.6vw,32px) 0;border-top:1px solid #ead9ca}
+.versus dl>div:last-child{border-bottom:1px solid #ead9ca}
+.versus dt{font-size:1.25rem;font-weight:650;letter-spacing:-.02em}
+.versus small{display:block;margin-top:2px;font-size:.92rem;font-weight:400;letter-spacing:0;color:var(--soft)}
+.versus dd{grid-column:3;text-align:right;font-size:1.1rem;font-weight:600;color:var(--soft);white-space:nowrap}
+.versus dd b{font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.versus dl>div::after{content:"";grid-area:1/2;width:calc(var(--v)*1%/2.45);height:14px;border-radius:99px;background:#8c7d74;transform-origin:left;transition:width .7s var(--ease)}
+.versus .ours::after{background:linear-gradient(90deg,#d95f0c,var(--accent))}
+.versus .ours :is(dt,dd,b){color:var(--accent)}
+.versus>p{max-width:46em;margin:28px auto 0;text-align:center;color:var(--soft);font-size:.88rem;line-height:1.5;text-wrap:pretty}
+html:not(.js) .versus .seg{display:none}
+/* Les barres grandissent ensemble : leurs proportions restent justes à tout moment. */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.versus dl{view-timeline:--mem}.versus dl>div::after{animation:grow linear both;animation-timeline:--mem;animation-range:entry 20% entry 95%}}}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (max-width:680px){.versus dl>div{grid-template-columns:1fr auto}.versus dd{grid-column:2}.versus dl>div::after{grid-area:2/1/auto/-1}}
+
 /* Et aussi */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,56px)}
 .more svg{display:block;width:32px;margin-bottom:12px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
