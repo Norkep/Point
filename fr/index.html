@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App de notes Markdown pour Mac, iPhone et iPad | Point</title>
+<meta name="description" content="Point, l’app de notes Markdown 100 % locale pour Mac, iPad et iPhone. Chaque note est un fichier, dans votre dossier. Sans compte ni serveur.">
+<!-- Une fois le prix connu, l’ajouter à l’app dans les données structurées des deux pages (0 si elle est gratuite) :
+     "offers": { "@type": "Offer", "price": "…", "priceCurrency": "EUR" } -->
+<link rel="canonical" href="https://point.maeljallais.com/fr/">
+<link rel="alternate" hreflang="en" href="https://point.maeljallais.com/">
+<link rel="alternate" hreflang="fr" href="https://point.maeljallais.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://point.maeljallais.com/">
+<meta name="author" content="Maël Jallais">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="application-name" content="Point">
+<meta name="apple-mobile-web-app-title" content="Point">
+<meta name="theme-color" content="#ffb469">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://point.maeljallais.com/fr/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Point">
+<meta property="og:title" content="Point. Vos notes, un point c’est tout.">
+<meta property="og:description" content="Point, l’app de notes Markdown 100 % locale pour Mac, iPad et iPhone. Chaque note est un fichier, dans votre dossier. Sans compte ni serveur.">
+<meta property="og:image" content="https://point.maeljallais.com/medias/partage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vos notes, un point c’est tout. La fenêtre de Point sur Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Point. Vos notes, un point c’est tout.">
+<meta name="twitter:description" content="Point, l’app de notes Markdown 100 % locale pour Mac, iPad et iPhone. Chaque note est un fichier, dans votre dossier. Sans compte ni serveur.">
+<meta name="twitter:image" content="https://point.maeljallais.com/medias/partage.jpg">
+<meta name="twitter:image:alt" content="Vos notes, un point c’est tout. La fenêtre de Point sur Mac.">
+<link rel="icon" type="image/png" sizes="64x64" href="../medias/favicon.png">
+<link rel="apple-touch-icon" href="../medias/icone-256.png">
+<link rel="preload" as="image" type="image/avif" href="../medias/fr/mac-week-end.avif" imagesrcset="../medias/fr/mac-week-end-1280.avif 1280w, ../medias/fr/mac-week-end.avif 2560w" imagesizes="min(1160px, 90vw)" media="(min-width:681px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="../medias/fr/iphone-note.avif" media="(max-width:680px)" fetchpriority="high">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../page.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://point.maeljallais.com/#site",
+   "url": "https://point.maeljallais.com/",
+   "name": "Point",
+   "inLanguage": ["en", "fr"]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://point.maeljallais.com/fr/#page",
+   "url": "https://point.maeljallais.com/fr/",
+   "name": "App de notes Markdown pour Mac, iPhone et iPad | Point",
+   "description": "Point, l’app de notes Markdown 100 % locale pour Mac, iPad et iPhone. Chaque note est un fichier, dans votre dossier. Sans compte ni serveur.",
+   "inLanguage": "fr",
+   "isPartOf": { "@id": "https://point.maeljallais.com/#site" },
+   "about": { "@id": "https://point.maeljallais.com/#app" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://point.maeljallais.com/#app",
+   "url": "https://point.maeljallais.com/fr/",
+   "name": "Point",
+   "description": "Point, l’app de notes Markdown 100 % locale pour Mac, iPad et iPhone. Chaque note est un fichier, dans votre dossier. Sans compte ni serveur.",
+   "image": "https://point.maeljallais.com/medias/icone.png",
+   "screenshot": ["https://point.maeljallais.com/medias/fr/mac-week-end.jpg", "https://point.maeljallais.com/medias/fr/iphone-note.jpg", "https://point.maeljallais.com/medias/fr/ipad.jpg"],
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 26, iOS 26, iPadOS 26",
+   "inLanguage": ["en", "fr", "es"],
+   "featureList": [
+    "Notes en fichiers Markdown",
+    "Fonctionne sans compte",
+    "Compatible avec iCloud Drive",
+    "Journal avec lieu et météo",
+    "Import depuis Notion",
+    "Serveur MCP pour les agents IA, sur Mac",
+    "Plusieurs notes côte à côte, avec des onglets",
+    "Tableaux, calculs, formules et diagrammes"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<nav class="nav" aria-label="Principale">
+  <a class="brand" href="#haut" aria-label="Point, haut de la page"><img src="../medias/icone-90.png" width="30" height="30" alt="">Point</a>
+  <div class="links">
+    <a href="#fichier">Le fichier</a>
+    <a href="#action">En action</a>
+    <a href="#local">Confidentialité</a>
+    <a href="#agents">Agents</a>
+    <a href="#appareils">Appareils</a>
+    <a href="#questions">FAQ</a>
+  </div>
+  <div class="side">
+    <a class="lang" href="../" hreflang="en" lang="en" aria-label="English">En<span>glish</span></a>
+    <a class="btn small" href="#obtenir">Obtenir Point</a>
+  </div>
+</nav>
+
+<header class="hero" id="haut">
+  <div class="intro">
+    <h1>Vos notes, <br>un point <span class="nb">c’est tout.</span></h1>
+    <p>L’app de notes Markdown pour Mac, iPad et iPhone. 100&nbsp;% locale, sans compte.</p>
+    <div class="actions">
+      <a class="btn" href="#obtenir">Obtenir Point</a>
+      <a class="btn ghost" href="#action">Voir Point en action</a>
+    </div>
+  </div>
+  <div class="stage">
+    <picture class="window">
+      <source media="(max-width:680px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <source type="image/avif" srcset="../medias/fr/mac-week-end-1280.avif 1280w, ../medias/fr/mac-week-end.avif 2560w" sizes="min(1160px, 90vw)">
+      <img src="../medias/fr/mac-week-end.jpg" width="2560" height="1600" fetchpriority="high" alt="Point sur Mac : les dossiers et les notes à gauche, la note « Lancement de printemps » ouverte à droite, avec son statut, son échéance et son calendrier.">
+    </picture>
+    <div class="phone">
+      <picture>
+        <source type="image/avif" srcset="../medias/fr/iphone-note.avif">
+        <img src="../medias/fr/iphone-note.jpg" width="800" height="1740" alt="La même note sur iPhone, avec sa liste de cases à cocher.">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="band" id="fichier">
+  <div class="head">
+    <h2>Une note, un fichier.</h2>
+    <p>Vous écrivez dans une page nette. Point écrit du Markdown lisible par n’importe quel éditeur de texte.</p>
+  </div>
+  <div class="duo" style="--x:50">
+    <div class="pane note" role="group" aria-label="La note dans Point">
+      <div class="sheet">
+        <picture>
+          <source media="(max-width:680px)" type="image/avif" srcset="../medias/fr/note-iphone-a.avif">
+          <source media="(max-width:680px)" srcset="../medias/fr/note-iphone-a.jpg">
+          <source type="image/avif" srcset="../medias/fr/note-mac-a.avif">
+          <img loading="lazy" src="../medias/fr/note-mac-a.jpg" width="2080" height="1216" alt="La note « Week-end au lac Blanc » ouverte dans Point : ses tags, son lieu, une liste de trois cases à cocher et un encadré.">
+        </picture>
+        <button type="button" role="checkbox" aria-checked="true" aria-label="Réserver deux nuits au refuge" style="--y:327;--m:880"></button>
+        <button type="button" role="checkbox" aria-checked="false" aria-label="Acheter la carte du massif" style="--y:357;--m:975"></button>
+        <button type="button" role="checkbox" aria-checked="false" aria-label="Préparer le sac" style="--y:387;--m:1069"></button>
+      </div>
+    </div>
+    <div class="pane file" role="group" aria-label="Le fichier Markdown sur le disque">
+      <div class="sheet">
+        <p class="name" style="--y:86;--m:265">Week-end au lac Blanc.md</p>
+        <p style="--y:119;--m:345"><s>---</s></p>
+        <p style="--y:143;--m:405">tags: [voyage, montagne]</p>
+        <p style="--y:170;--m:470">lieu: Refuge du Lac Blanc</p>
+        <p style="--y:194;--m:532"><s>---</s></p>
+        <p style="--y:241;--m:596">Départ samedi à l’aube.</p>
+        <p class="h" style="--y:300;--m:793"><s>##</s> Avant de partir</p>
+        <p style="--y:342;--m:927"><s>-</s> <em>[x]</em> Réserver deux nuits au refuge</p>
+        <p style="--y:372;--m:1022"><s>-</s> <em>[ ]</em> Acheter la carte du massif</p>
+        <p style="--y:402;--m:1116"><s>-</s> <em>[ ]</em> Préparer le sac</p>
+        <p class="h" style="--y:462;--m:1320"><s>##</s> À savoir</p>
+        <p class="long" style="--y:503;--m:1454"><s>&lt;span color="yellow_bg"&gt;</s>Partir avant 8 h<s>&lt;/span&gt;</s></p>
+        <p style="--y:542;--m:1574"><s>&gt; [!WARNING]</s></p>
+        <p style="--y:568;--m:1642"><s>&gt;</s> Pas de réseau après le lac.</p>
+      </div>
+    </div>
+    <div class="elastic" role="slider" tabindex="0" aria-label="Part de la note affichée" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="La note et le fichier, moitié-moitié"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 3.5 12 9 17.5M15 6.5l5.5 5.5-5.5 5.5"/></svg></span></div>
+  </div>
+  <div class="seg" role="group" aria-label="Ce qui est affiché">
+    <button type="button" data-x="100" aria-pressed="false">La note</button>
+    <button type="button" data-x="50" aria-pressed="true">Les deux</button>
+    <button type="button" data-x="0" aria-pressed="false">Le fichier</button>
+  </div>
+</section>
+
+<section class="band" id="action">
+  <div class="head">
+    <h2>Tout part du clavier.</h2>
+    <p>Une barre oblique, un signe égal, une phrase à retrouver. Point fait le reste, dans la note.</p>
+  </div>
+  <div class="film">
+    <div class="tabs" role="tablist" aria-label="Démonstrations">
+      <button role="tab" id="t-ecrire" aria-controls="ecran" aria-selected="true" data-film="ecrire" data-alt="Le menu des blocs s’ouvre avec la barre oblique, puis deux cases à cocher et un encadré se posent dans la note."><b>Écrire</b><span>Tapez <kbd>/</kbd> et choisissez un bloc&nbsp;: titre, case à cocher, encadré, image.</span></button>
+      <button role="tab" id="t-calculer" aria-controls="ecran" aria-selected="false" tabindex="-1" data-film="calculer" data-alt="Des calculs et des conversions s’écrivent dans la note, et leurs résultats apparaissent en orange."><b>Calculer</b><span>Finissez la ligne par <kbd>=</kbd>. Le résultat arrive, les unités aussi.</span></button>
+      <button role="tab" id="t-tableau" aria-controls="ecran" aria-selected="false" tabindex="-1" data-film="tableau" data-alt="Un tableau naît dans la note, se remplit au clavier, puis gagne une ligne et une colonne."><b>Comparer</b><span>Un vrai tableau, rempli avec <kbd>Tab</kbd>, sans quitter la note.</span></button>
+      <button role="tab" id="t-diagramme" aria-controls="ecran" aria-selected="false" tabindex="-1" data-film="diagramme" data-alt="Quelques lignes de texte Mermaid dessinent un diagramme au fur et à mesure de la frappe."><b>Dessiner</b><span>Quelques mots en Mermaid, et le diagramme se trace sous vos yeux.</span></button>
+      <button role="tab" id="t-chercher" aria-controls="ecran" aria-selected="false" tabindex="-1" data-film="chercher" data-alt="La palette de recherche retrouve une phrase et ouvre la note à la bonne ligne."><b>Retrouver</b><span><kbd>⌘K</kbd>, trois mots dont vous vous souvenez, et la note s’ouvre à la bonne ligne.</span></button>
+    </div>
+    <div class="screen" role="tabpanel" id="ecran" aria-labelledby="t-ecrire">
+      <video muted playsinline loop preload="none" width="1440" height="960" poster="../medias/fr/ecrire-debut.jpg" src="../medias/fr/ecrire.mp4" aria-label="Le menu des blocs s’ouvre avec la barre oblique, puis deux cases à cocher et un encadré se posent dans la note."></video>
+      <button type="button" class="pause" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/><path class="stop" d="M7.5 5h2.6v14H7.5Zm6.4 0h2.6v14h-2.6Z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="local">
+  <div class="band">
+    <div class="head left">
+      <h2>100&nbsp;% <em>local</em>. <br>Le dossier est à vous.</h2>
+      <p>Au premier lancement, vous choisissez un dossier. Vos notes y vivent, avec leurs images.</p>
+    </div>
+    <div class="own">
+      <picture class="finder"><source type="image/avif" srcset="../medias/fr/finder.avif"><img loading="lazy" src="../medias/fr/finder.jpg" width="1920" height="744" alt="Le dossier Notes dans une fenêtre du Finder. Voyages est ouvert : on y voit Les calculs du week-end.md, Week-end au lac Blanc.md et l’image sommets.jpg."></picture>
+      <dl class="facts">
+        <div><dt>Aucun compte</dt><dd>Vous ouvrez l’app, vous écrivez.</dd></div>
+        <div><dt>Aucun serveur</dt><dd>Les notes restent chez vous.</dd></div>
+        <div><dt>Aucune mesure d’usage</dt><dd>Point ne compte ni vos notes, ni vos clics.</dd></div>
+        <div><dt>Aucun format maison</dt><dd>Le jour où vous changez d’app, il n’y a rien à exporter.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band move" id="agents">
+  <div>
+    <div class="head left">
+      <h2>Vos agents IA connaissent vos notes.</h2>
+      <p>Sur Mac, connectez Claude ou Codex depuis les réglages de Point. Vous préférez Gemini, Cursor ou un autre agent compatible MCP&nbsp;? Point vous donne la configuration à y coller.</p>
+    </div>
+    <ul class="can">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><b>Chercher et lire.</b> Un mot, un dossier, une note entière.</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5v-6M18.2 3.6a1.6 1.6 0 0 1 2.3 2.3L12.6 13.8 9.5 14.6l.8-3.1Z"/></svg><b>Créer et modifier.</b> Un passage à la fois. Le reste de la note ne bouge pas.</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/></svg><b>Ouvrir.</b> Une note dans Point, ou plusieurs côte à côte.</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V6ZM9 12l2.2 2.2L15.2 10"/></svg><b>Ne jamais supprimer.</b> Avant de laisser remplacer votre texte, Point garde une copie de la note pendant trente jours.</li>
+    </ul>
+    <p>Point n’envoie vos notes à personne. Seul ce que votre agent lit est transmis à l’entreprise qui l’édite, comme Anthropic pour Claude.</p>
+  </div>
+  <div class="panel"><picture><source type="image/avif" srcset="../medias/fr/agents.avif"><img loading="lazy" src="../medias/fr/agents.jpg" width="1120" height="1508" alt="Les réglages de Point, onglet Agents. Claude et Codex sont connectés, et une configuration est prête à copier pour les autres agents."></picture></div>
+</section>
+
+<section class="band" id="details">
+  <div class="head">
+    <h2>Une page simple, et de quoi aller loin.</h2>
+  </div>
+  <div class="bento">
+    <article class="wide sky">
+      <div><h3>Plusieurs notes, un seul regard</h3><p>Sur Mac et iPad, glissez une note à droite d’une autre, ou dessous. Sur Mac, tenez <kbd>⌥</kbd>, sinon c’est son lien qui se pose dans le texte. Chaque volet a ses onglets, et Point retrouve le tout au lancement suivant.</p></div>
+      <div class="clip"><video muted playsinline loop preload="none" width="1600" height="900" poster="../medias/fr/volets-debut.jpg" src="../medias/fr/volets.mp4" data-film="volets" aria-label="Touche Option tenue, une note tirée de la liste s’ouvre à droite de la première. Une autre, lâchée plus bas, s’ouvre dessous. Puis les deux volets se referment."></video><button type="button" class="pause" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/><path class="stop" d="M7.5 5h2.6v14H7.5Zm6.4 0h2.6v14h-2.6Z"/></svg></button></div>
+    </article>
+    <article class="wide fold">
+      <div><h3>Des titres qui se replient</h3><p>Tapez <kbd>/</kbd> et choisissez «&nbsp;En-tête dépliant&nbsp;». Un clic sur la flèche ouvre ou ferme le titre. Essayez, et changez le texte si vous voulez.</p></div>
+      <div class="note-page">
+        <img class="bar" loading="lazy" src="../medias/fr/note-barre.jpg" width="1136" height="110" alt="">
+        <p class="title">Week-end au lac Blanc</p>
+        <img class="prop" loading="lazy" src="../medias/fr/note-propriete.jpg" width="300" height="50" alt="">
+        <div class="fold-item"><button type="button" aria-expanded="true" aria-controls="pli-1" aria-labelledby="titre-1"></button><h4 id="titre-1" contenteditable="plaintext-only" spellcheck="false">À emporter</h4><div class="inside" id="pli-1"><div contenteditable="true" spellcheck="false"><ul><li>Duvet et sac à viande</li><li>Lampe frontale</li><li>Deux litres d’eau chacun</li></ul></div></div></div>
+        <div class="fold-item"><button type="button" aria-expanded="false" aria-controls="pli-2" aria-labelledby="titre-2"></button><h4 id="titre-2" contenteditable="plaintext-only" spellcheck="false">Le trajet</h4><div class="inside" id="pli-2"><div contenteditable="true" spellcheck="false"><p>Départ d’Argentière à l’aube. Trois heures de montée jusqu’au refuge, avec une pause aux chalets.</p></div></div></div>
+        <div class="fold-item"><button type="button" aria-expanded="false" aria-controls="pli-3" aria-labelledby="titre-3"></button><h4 id="titre-3" contenteditable="plaintext-only" spellcheck="false">S’il pleut</h4><div class="inside" id="pli-3"><div contenteditable="true" spellcheck="false"><p>On reste dans la vallée&nbsp;: le musée le matin, une fondue le soir.</p></div></div></div>
+      </div>
+    </article>
+    <article class="night">
+      <div><h3>Le soir aussi</h3><p>Clair, sombre, ou comme votre Mac. Police, papier et couleur d’accent se règlent.</p></div>
+      <picture><source type="image/avif" srcset="../medias/fr/mac-nuit-1280.avif 1280w, ../medias/fr/mac-nuit.avif 2560w" sizes="640px"><img loading="lazy" src="../medias/fr/mac-nuit.jpg" width="2560" height="1600" alt="Point en thème sombre."></picture>
+    </article>
+    <article class="peach">
+      <div><h3>Les propriétés, en clair</h3><p>Tags, statut, date, lieu, météo. Elles s’écrivent en tête du fichier.</p></div>
+      <div class="phone"><picture><source type="image/avif" srcset="../medias/fr/iphone-proprietes.avif"><img loading="lazy" src="../medias/fr/iphone-proprietes.jpg" width="800" height="1740" alt="Les propriétés d’une note sur iPhone : les tags voyage et montagne, et un lieu, Refuge du Lac Blanc, Chamonix."></picture></div>
+    </article>
+    <article class="leaf">
+      <div><h3>Des formules bien composées</h3><p>LaTeX dans le texte ou en bloc. Les variables d’une note servent dans ses calculs.</p></div>
+      <picture><source type="image/avif" srcset="../medias/fr/formule.avif"><img loading="lazy" src="../medias/fr/formule.jpg" width="940" height="440" alt="La formule du temps de marche, puis les variables distance et montée utilisées dans un calcul."></picture>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="journal">
+  <div class="head">
+    <h2>Votre journal aussi.</h2>
+    <p>Ajoutez les propriétés Localisation et Météo à la page du jour. Point écrit où vous êtes et le temps qu’il fait.</p>
+  </div>
+  <div class="day">
+    <picture><source type="image/avif" srcset="../medias/fr/journal-1280.avif 1280w, ../medias/fr/journal.avif 2200w" sizes="(max-width:680px) 150vw, min(1016px, 84vw)"><img loading="lazy" src="../medias/fr/journal.jpg" width="2200" height="1600" alt="Une page de journal dans Point sur Mac. En tête, la date, le lieu avec ses coordonnées et la météo du moment, puis le récit de la journée et une photo."></picture>
+  </div>
+  <ul class="more">
+    <li><b>Localisation.</b> L’adresse et les coordonnées du moment. Elles s’ouvrent dans Plans.</li>
+    <li><b>Météo.</b> Le ciel, la température, le ressenti, l’humidité et le vent.</li>
+    <li><b>Vos mots restent chez vous.</b> Apple donne le nom du lieu. Open‑Meteo donne la météo, avec une position arrondie à un kilomètre.</li>
+  </ul>
+  <div class="props">
+    <p><b>Et bien d’autres propriétés.</b> Un état, des tags, une date, une case à cocher, un nombre, un lien ou du texte. Donnez-leur le nom que vous voulez.</p>
+    <picture><source type="image/avif" srcset="../medias/fr/proprietes.avif"><img loading="lazy" src="../medias/fr/proprietes.jpg" width="1280" height="740" alt="Les propriétés d’une note dans Point sur Mac. État : En cours. Tags : voyage, montagne. Départ : 14/06/2027. Refuge réservé : coché. Personnes : 4. Site : https://example.com. À prévoir : Prendre la lampe frontale. Dessous, « Ajouter une propriété »."></picture>
+  </div>
+</section>
+
+<section class="colors" id="couleurs">
+  <div class="head">
+    <h2>Point à votre style.</h2>
+    <p>Huit couleurs, ou la vôtre, sur Mac, iPhone et iPad.</p>
+  </div>
+  <div class="look">
+    <div class="mac"><div class="layer"><picture><source type="image/avif" srcset="../medias/fr/style-mac-systeme-blanc.avif"><img loading="lazy" src="../medias/fr/style-mac-systeme-blanc.jpg" width="1760" height="1280" alt="Point sur Mac : les dossiers, la liste des notes et une note de calculs, aux réglages choisis."></picture><i><svg aria-hidden="true"><mask id="teinte-mac"><image href="../medias/fr/style-mac-systeme-blanc-teinte.png" width="100%" height="100%" preserveAspectRatio="none"/></mask><rect width="100%" height="100%" mask="url(#teinte-mac)"/></svg></i></div></div>
+    <div class="phone"><div class="layer"><picture><source type="image/avif" srcset="../medias/fr/style-iphone-systeme-blanc.avif"><img loading="lazy" src="../medias/fr/style-iphone-systeme-blanc.jpg" width="600" height="1304" alt="La même note sur iPhone, aux mêmes réglages."></picture><i><svg aria-hidden="true"><mask id="teinte-iphone"><image href="../medias/fr/style-iphone-systeme-blanc-teinte.png" width="100%" height="100%" preserveAspectRatio="none"/></mask><rect width="100%" height="100%" mask="url(#teinte-iphone)"/></svg></i></div></div>
+  </div>
+  <form class="tune" autocomplete="off">
+    <fieldset class="hues">
+      <legend class="sr">Couleur</legend>
+      <div>
+        <label class="orange"><input type="radio" name="couleur" value="orange" checked><span>Orange</span></label>
+        <label class="yellow"><input type="radio" name="couleur" value="yellow"><span>Jaune</span></label>
+        <label class="green"><input type="radio" name="couleur" value="green"><span>Vert</span></label>
+        <label class="blue"><input type="radio" name="couleur" value="blue"><span>Bleu</span></label>
+        <label class="purple"><input type="radio" name="couleur" value="purple"><span>Violet</span></label>
+        <label class="pink"><input type="radio" name="couleur" value="pink"><span>Rose</span></label>
+        <label class="own-hue"><input type="color" value="#00a8a8" aria-label="Votre couleur"><span>La vôtre</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="faces">
+      <legend class="sr">Police</legend>
+      <div>
+        <label class="systeme"><input type="radio" name="police" value="systeme" checked><b aria-hidden="true">Aa</b><span>Système</span></label>
+        <label class="arrondie"><input type="radio" name="police" value="arrondie"><b aria-hidden="true">Aa</b><span>Arrondie</span></label>
+        <label class="serif"><input type="radio" name="police" value="serif"><b aria-hidden="true">Aa</b><span>Serif</span></label>
+        <label class="mono"><input type="radio" name="police" value="mono"><b aria-hidden="true">Aa</b><span>Mono</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="papers">
+      <legend class="sr">Fond</legend>
+      <div>
+        <label class="blanc"><input type="radio" name="fond" value="blanc" checked><span>Blanc</span></label>
+        <label class="creme"><input type="radio" name="fond" value="creme"><span>Crème</span></label>
+        <label class="brume"><input type="radio" name="fond" value="brume"><span>Brume</span></label>
+        <label class="nuit"><input type="radio" name="fond" value="nuit"><span>Nuit</span></label>
+      </div>
+    </fieldset>
+  </form>
+  <p class="any">Sur Mac, vous pouvez choisir n’importe quelle police installée.</p>
+  <p class="sr" role="status" id="style-dit"></p>
+</section>
+
+<section class="devices" id="appareils">
+  <div class="band">
+    <div class="head">
+      <h2>Mac, iPad, iPhone. <br>Les mêmes fichiers.</h2>
+      <p>Une idée notée dans le train vous attend sur le bureau. <br><b>Compatible avec iCloud Drive.</b></p>
+    </div>
+    <div class="pair">
+      <div class="tablet"><picture><source type="image/avif" srcset="../medias/fr/ipad-1280.avif 1280w, ../medias/fr/ipad.avif 2200w" sizes="(max-width:680px) 130vw, min(900px, 90vw)"><img loading="lazy" src="../medias/fr/ipad.jpg" width="2200" height="1650" alt="Point sur iPad : la liste des notes à gauche, la note « Refonte du site » à droite, avec son diagramme et ses cases à cocher."></picture></div>
+      <div class="phone"><picture><source type="image/avif" srcset="../medias/fr/iphone-liste.avif"><img loading="lazy" src="../medias/fr/iphone-liste.jpg" width="800" height="1740" alt="Point sur iPhone : la liste des notes, groupées par jour."></picture></div>
+    </div>
+  </div>
+</section>
+
+<section class="band move" id="notion">
+  <div>
+    <div class="head left">
+      <h2>Venez avec vos pages Notion.</h2>
+      <p>Un guide vous accompagne en trois étapes, sur Mac, iPhone et iPad.</p>
+    </div>
+    <ol>
+      <li><b>Choisissez quoi ramener.</b> Quelques pages, ou tout votre espace.</li>
+      <li><b>Exportez depuis Notion.</b> Point vous dit où cliquer.</li>
+      <li><b>Donnez le fichier à l’application.</b> Sur Mac, elle le trouve seule dans Téléchargements.</li>
+    </ol>
+    <p>Pages, sous‑pages, images et liens arrivent dans un dossier neuf. Tout se lit sur votre appareil, sans passer par internet.</p>
+  </div>
+  <div class="clip arrival"><video muted playsinline loop preload="none" width="1200" height="1200" poster="../medias/fr/notion-debut.jpg" src="../medias/fr/notion.mp4" data-film="notion" aria-label="Le guide d’import de Point : choisir des pages, suivre les étapes dans Notion, cocher les cinq exports trouvés dans Téléchargements, puis importer 32 pages. La page Été en montagne s’ouvre avec son image et ses cases à cocher."></video><button type="button" class="pause" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/><path class="stop" d="M7.5 5h2.6v14H7.5Zm6.4 0h2.6v14h-2.6Z"/></svg></button></div>
+</section>
+
+<section class="band" id="aussi">
+  <div class="head left"><h2>Et tout ce qu’on attend d’une app bien conçue.</h2></div>
+  <ul class="more">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1Z"/></svg><b>Safari.</b> Partagez une page, un lien ou un passage vers une note, neuve ou déjà commencée.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><b>Siri et Raccourcis.</b> Créez, ouvrez ou complétez une note à la voix.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg><b>Widgets.</b> Une note ou un dossier, sur l’écran d’accueil ou l’écran verrouillé.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.2l4-3.7 4 3.7M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></svg><b>Export.</b> PDF, HTML ou Markdown, prêts à partir par AirDrop, Messages ou Mail.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-5.5L8 20.5v-4H6A2.5 2.5 0 0 1 3.5 14V7A2.5 2.5 0 0 1 6 4.5ZM8 9h8M8 12.2h5"/></svg><b>Commentaires.</b> Annotez un mot ou un paragraphe. Le PDF et l’impression ne les montrent pas.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v1.7M6 6.5l.8 12.2a2 2 0 0 0 2 1.8h6.4a2 2 0 0 0 2-1.8L18 6.5M10 10.5v6M14 10.5v6"/></svg><b>Corbeille.</b> Une note supprimée se récupère pendant trente jours, avec ses images.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="m4 17 4.8-4.2 3.2 2.7 4-4.5 4.5 4.6"/></svg><b>Images, PDF, sons, vidéos.</b> Glissez‑les dans la note. Ils se rangent à côté du fichier, et un son s’écoute pendant que vous écrivez.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 10V7A2.5 2.5 0 0 0 18 4.5H6A2.5 2.5 0 0 0 3.5 7v8A2.5 2.5 0 0 0 6 17.5h3.5"/><rect x="12.5" y="13" width="8" height="6.5" rx="1.6"/></svg><b>Vidéo flottante.</b> Sur Mac et iPad, une vidéo YouTube continue dans un coin de l’écran, même si vous changez de note.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><b>Coup d’œil.</b> Le Finder montre vos fichiers Markdown mis en page, sans ouvrir l’app.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v15.5l-2.3-1.4-2.4 1.4-2.3-1.4-2.3 1.4-2.4-1.4L5 20.5V5a1.5 1.5 0 0 1 1.5-1.5ZM8.5 8h7M8.5 11.3h7M8.5 14.6h4"/></svg><b>Très longues notes.</b> Sur Mac, une note longue comme dix romans s’ouvre en moins d’une seconde.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7ZM18.5 3.5v4M16.5 5.5h4M18.5 16.5v4M16.5 18.5h4"/></svg><b>Skills IA.</b> Ouvrez un fichier <code>.skill</code>, modifiez‑le comme une note, puis exportez‑le.</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.6" r=".9"/><path d="M7.5 10.4c3 .9 6 .9 9 0M12 11v3l-2 4M12 14l2 4"/></svg><b>Accessibilité.</b> VoiceOver, taille du texte, contraste et animations réduites sont respectés.</li>
+  </ul>
+</section>
+
+<section class="band ask" id="questions">
+  <div class="head left"><h2>FAQ</h2></div>
+  <div class="faq">
+    <details open><summary>Point a-t-elle besoin d’internet&nbsp;?</summary><p>Non, vous écrivez et relisez vos notes sans connexion. Internet ne sert que si une note y fait appel, par exemple pour lire une vidéo du web.</p></details>
+    <details><summary>Comment mes notes passent-elles d’un appareil à l’autre&nbsp;?</summary><p>Par iCloud Drive, si vous y placez votre dossier. C’est Apple qui synchronise les fichiers, comme pour le reste de votre iCloud. Si vous préférez, gardez le dossier sur votre Mac&nbsp;: rien n’en sort.</p></details>
+    <details><summary>Et si j’arrête d’utiliser Point&nbsp;?</summary><p>Vos fichiers <code>.md</code> sont toujours là, dans leurs dossiers, avec leurs images. N’importe quel éditeur de texte les ouvre.</p></details>
+    <details><summary>Faut-il connaître le Markdown&nbsp;?</summary><p>Non. Le menu <kbd>/</kbd> et la barre de mise en forme suffisent. Si vous le connaissez, tapez-le&nbsp;: Point le met en page à mesure.</p></details>
+    <details><summary>De quoi ai-je besoin&nbsp;?</summary><p>D’un Mac sous macOS 26, Apple ou Intel, d’un iPhone sous iOS 26 ou d’un iPad sous iPadOS 26. Siri et Raccourcis demandent la version 27. L’app parle français, anglais et espagnol, et suit la langue de l’appareil.</p></details>
+  </div>
+</section>
+
+<section class="end" id="obtenir">
+  <div class="intro">
+    <picture><source type="image/avif" srcset="../medias/icone.avif"><img loading="lazy" src="../medias/icone.png" width="512" height="512" alt="L’icône de Point : un carnet orange, son élastique brun et un point ivoire."></picture>
+    <h2>Écrivez dans Point <br>avant tout le monde.</h2>
+    <div class="beta">
+      <h3>Inscrivez-vous à la bêta.</h3>
+      <p>Point n’est pas encore sorti. Seul votre e-mail est nécessaire. Je ne m’en servirai que pour la bêta.</p>
+      <iframe title="S’inscrire à la bêta" src="https://tally.so/embed/8NGMek?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1"></iframe>
+      <p class="fine">En vous inscrivant, vous acceptez que Maël Jallais vous écrive au sujet de la bêta. Vous pouvez arrêter à tout moment. <a href="confidentialite.html" target="_blank" rel="noopener">Vos données</a></p>
+    </div>
+    <!-- Mettre les adresses de téléchargement dans data-lien : le bouton devient actif tout seul. -->
+    <div class="actions get">
+      <a class="btn" data-lien="" data-nom="Télécharger pour Mac"><span>Bientôt sur Mac</span></a>
+      <a class="btn" data-lien="" data-nom="Télécharger pour iPhone et iPad"><span>Bientôt sur iPhone et iPad</span></a>
+    </div>
+    <p>macOS 26, iOS 26 et iPadOS 26 ou plus récents.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <p><b>Point</b> Vos notes, dans vos fichiers.</p>
+    <nav aria-label="Pied de page"><a href="#fichier">Le fichier</a><a href="#action">En action</a><a href="#local">Confidentialité</a><a href="#agents">Agents</a><a href="#appareils">Appareils</a><a href="#questions">FAQ</a><a href="confidentialite.html">Politique de confidentialité</a></nav>
+  </div>
+  <p>Cette page ne dépose aucun cookie. Le formulaire de la bêta est hébergé par Tally. Tout le reste vient de ce site. Si vous changez de langue, votre navigateur retient ce choix, et lui seul. Mac, iPad, iPhone, iCloud, Safari, Siri, AirDrop et Finder sont des marques d’Apple Inc. Claude est une marque d’Anthropic, Codex d’OpenAI, Gemini de Google et Cursor d’Anysphere. Notion est une marque de Notion Labs, Inc. et YouTube une marque de Google, sans lien avec Point.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://point.maeljallais.com/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://point.maeljallais.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://point.maeljallais.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://point.maeljallais.com/"/>
+  </url>
+  <url>
+    <loc>https://point.maeljallais.com/fr/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://point.maeljallais.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://point.maeljallais.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://point.maeljallais.com/"/>
+  </url>
+</urlset>

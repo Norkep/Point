@@ -1,0 +1,374 @@
+/* Point : le carnet orange, son élastique brun, le point ivoire. */
+:root{
+  color-scheme:light;
+  --ink:#2a1006; --soft:#6d574c; --paper:#fff; --ivory:#fff6ec;
+  --cover:#f2842c; --cover-hi:#ffb469;
+  --accent:#a84700;
+  --r:28px; --ease:cubic-bezier(.22,1,.36,1);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.9rem,8.2vw,7.25rem)}
+h2{font-size:clamp(2.15rem,5.2vw,4.25rem)}
+h3{font-size:1.45rem;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+kbd{font:600 .86em/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:.16em .42em;border-radius:6px;background:rgb(42 16 6/.08)}
+code{font:.92em ui-monospace,SFMono-Regular,Menlo,monospace}
+:focus-visible{outline:3px solid #0a64d8;outline-offset:3px;border-radius:10px}
+.skip{position:fixed;left:16px;top:-80px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}
+.skip:focus{top:16px}
+.band{max-width:1240px;margin-inline:auto;padding:clamp(88px,12vw,168px) max(24px,env(safe-area-inset-left)) 0}
+.head{max-width:900px;margin:0 auto clamp(40px,5vw,72px);text-align:center}
+.head p{max-width:35em;margin:22px auto 0;font-size:clamp(1.06rem,1.5vw,1.3rem);color:var(--soft);text-wrap:balance}
+.head p b{color:var(--ink);font-weight:650}
+.head.left{text-align:left;margin-inline:0}
+.head.left p{margin-inline:0}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--ivory);font-weight:600;text-decoration:none;transition:transform .25s var(--ease),background .2s}
+.btn:hover{background:#471c0b}.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:rgb(42 16 6/.09)}
+.btn.small{min-height:44px;padding:0 18px;font-size:.94rem}
+.btn:not([href]){background:rgb(42 16 6/.09);color:var(--ink);cursor:default}
+.btn:not([href]):active{transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Barre */
+.nav{position:fixed;z-index:20;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1000px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 7px 7px 14px;border-radius:99px;background:rgb(255 250 244/.82);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 1px 0 rgb(255 255 255/.7) inset,0 8px 30px rgb(74 26 4/.14)}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1.1rem;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:4px;font-size:.94rem}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:99px;text-decoration:none}
+.links a:hover,.lang:hover{background:rgb(42 16 6/.07)}
+.side{display:flex;align-items:center;gap:4px}
+.lang{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 13px;border-radius:99px;font-size:.94rem;font-weight:600;text-decoration:none}
+
+/* La couverture */
+/* Un dégradé chaud qui finit en blanc, sans bord : la page continue dessous. */
+.hero{position:relative;isolation:isolate;overflow-x:clip;background:linear-gradient(#ffb469 0,#ffcf9c 30%,#ffe9d2 62%,#fff 94%)}
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(136px,17vh,190px) 24px 0}
+.intro p{max-width:33em;margin:26px 0 32px;font-size:clamp(1.08rem,1.6vw,1.35rem);line-height:1.45;text-wrap:balance}
+.nb{white-space:nowrap}
+.stage{position:relative;width:min(1160px,90vw);margin:clamp(44px,6vw,76px) auto 0;padding-bottom:clamp(20px,4vw,56px)}
+.window img{width:100%;border-radius:clamp(10px,1.75vw,21px);box-shadow:0 0 0 1px rgb(60 20 0/.10),0 50px 100px -24px rgb(74 24 0/.4),0 18px 40px -14px rgb(74 24 0/.24)}
+/* Proportions d’un iPhone : bord de 3 % de la largeur, coins et îlot mesurés sur l’écran de 402 × 874 points. */
+.phone{position:relative;display:flow-root;border-radius:17.4% / 8.3%;background:#0c0807;box-shadow:0 0 0 1.5px #4d433d,0 0 0 2.5px #93867d,0 40px 70px -18px rgb(50 16 0/.6)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#6f635b}
+.phone::before{left:-5px;top:21%;height:7%}
+.phone::after{right:-5px;top:26%;height:11%}
+.phone picture{position:relative;display:block;margin:3%;border-radius:15.4% / 7.1%;overflow:hidden}
+.phone picture::after{content:"";position:absolute;top:1.6%;left:50%;translate:-50% 0;width:23.5%;height:4.2%;border-radius:99px;background:#000}
+.phone img{width:100%}
+.stage .phone{position:absolute;width:21.5%;right:-2.5%;bottom:0}
+
+/* La note et le fichier */
+.duo{--g:clamp(20px,4.5vw,64px);position:relative;display:grid;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #ecdfd3,0 40px 80px -40px rgb(74 24 0/.35);touch-action:pan-y}
+.pane,.elastic{--p:clamp(27px,calc(var(--x)*1cqw),calc(100cqw - 27px))}
+.pane{grid-area:1/1;overflow:hidden}
+.pane.note{clip-path:inset(0 calc(100cqw - var(--p)) 0 0)}
+.pane.file{background:#2a1006;color:#ffe9d4;clip-path:inset(0 0 0 var(--p));font:min(.98rem,calc((50cqw - var(--g) - 20px)/29))/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.pane.file .sheet{translate:calc(var(--x)*1cqw) 0}
+.duo{container-type:inline-size}
+/* Tout se place sur la capture : --u vaut un point de la fenêtre filmée, --y et --m la hauteur d’une ligne sur Mac et sur iPhone. */
+.sheet{--w:calc(100cqw - 44px);--u:calc(var(--w)/1040);position:relative;width:var(--w);aspect-ratio:1040/608}
+.sheet img{width:100%}
+.note button{--at:var(--y);--left:150;position:absolute;left:calc(var(--left)*var(--u));top:calc(var(--at)*var(--u));width:calc(350*var(--u));height:calc(30*var(--u));padding:0;border:0;background:none;cursor:pointer;outline-offset:-2px}
+.note button::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .15s;background-image:image-set(url(medias/en/note-mac-b.avif) type("image/avif"),url(medias/en/note-mac-b.jpg) type("image/jpeg"));background-repeat:no-repeat;background-size:var(--w) auto;background-position:calc(var(--left)*var(--u)*-1) calc(var(--at)*var(--u)*-1)}
+:lang(fr) .note button::before{background-image:image-set(url(medias/fr/note-mac-b.avif) type("image/avif"),url(medias/fr/note-mac-b.jpg) type("image/jpeg"))}
+.note button.turned::before{opacity:1}
+.file p{--at:var(--y);position:absolute;left:var(--g);top:calc(var(--at)*var(--u));translate:0 -50%;white-space:pre}
+.file .name{color:#ffb469;font-weight:600}.file .h{font-weight:600}
+.file s{text-decoration:none;color:#c39a80}
+.file em{font-style:normal;color:#ffb469;font-weight:700}
+.elastic{position:absolute;z-index:2;top:0;bottom:0;left:var(--p);width:52px;margin-left:-26px;cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none;outline-offset:-6px}
+.elastic::before{content:"";position:absolute;inset:0 calc(50% - 8px);background:repeating-linear-gradient(0deg,rgb(0 0 0/.14) 0 1px,transparent 1px 3px),linear-gradient(90deg,#3b150a,#8a4228 30%,#6a2c18 62%,#35120a);box-shadow:0 0 18px rgb(42 16 6/.35)}
+.elastic span{position:absolute;top:50%;left:50%;width:52px;height:52px;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(42 16 6/.12),0 6px 20px rgb(42 16 6/.35);transition:scale .3s var(--ease)}
+.elastic svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.elastic:hover span{scale:1.07}.elastic:active span{scale:.96}
+.seg{display:flex;width:max-content;max-width:100%;margin:28px auto 0;padding:4px;border-radius:99px;background:#f5ece3}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font-weight:600;font-size:.96rem;cursor:pointer}
+.seg [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgb(74 24 0/.16)}
+.duo.glide .pane,.duo.glide .sheet,.duo.glide .elastic{transition:clip-path .7s var(--ease),translate .7s var(--ease),left .7s var(--ease)}
+
+/* Les films */
+.film{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.35fr);gap:clamp(20px,3vw,40px);align-items:center}
+.tabs{display:grid;gap:4px}
+.tabs button{display:block;padding:14px 20px;border:0;border-radius:20px;background:none;text-align:left;cursor:pointer;transition:background .25s}
+.tabs b{display:block;font-size:1.35rem;font-weight:650;letter-spacing:-.02em;line-height:1.3;color:var(--soft)}
+.tabs span{display:none;margin-top:4px;color:#5e483d;line-height:1.5}
+.tabs button:hover{background:#fbf4ed}
+.tabs [aria-selected=true]{background:#ffe8d0}
+.tabs [aria-selected=true] b{color:var(--ink)}.tabs [aria-selected=true] span{display:block}
+.screen{position:relative;border-radius:var(--r);overflow:hidden;background:var(--cover);aspect-ratio:3/2}
+.screen::after,.bento article::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(60 20 0/.12);pointer-events:none}
+.screen video,.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.pause{position:absolute;right:16px;bottom:16px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:rgb(42 16 6/.82);color:#fff;cursor:pointer}
+.pause svg{width:22px;fill:currentColor}.pause .stop{display:none}
+.on>.pause .play{display:none}.on>.pause .stop{display:block}
+html:not(.js) .pause{display:none}
+
+/* Local */
+.dark{margin-top:clamp(88px,12vw,168px);background:var(--ink);color:var(--ivory)}
+.dark h2 em{color:#ffb469;font-style:normal}
+.dark .band{padding-block:clamp(88px,11vw,152px)}
+.dark .head p{color:#dcc0ac}
+.finder img{width:100%;border-radius:2.8%/7.2%;box-shadow:0 0 0 1px rgb(255 246 236/.16),0 50px 90px -30px #000}
+.own{display:grid;gap:clamp(48px,6vw,80px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(24px,3vw,44px)}
+.facts dt{font-size:clamp(1.35rem,1.9vw,1.6rem);font-weight:650;letter-spacing:-.025em;line-height:1.15;color:#ffb469}
+.facts dd{margin-top:6px;color:#eed8c8;font-size:1.06rem}
+
+/* Détails */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bento article{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:clip;min-height:520px}
+.bento article>div:first-child{padding:36px 34px 30px}
+.bento p{margin-top:10px;text-wrap:pretty}
+.bento .sky{background:#dcebfa}.bento .peach{background:#ffe3c6}.bento .leaf{background:#e2eedd}
+.bento .night{background:#1d1a19;color:#f7efe9}
+.bento .wide{grid-column:1/-1;min-height:0}
+.bento .wide>div:first-child{padding:48px 48px 36px}.bento .wide h3{font-size:clamp(1.7rem,2.7vw,2.3rem)}.bento .wide p{max-width:44em}
+.bento .clip{position:relative;width:calc(100% - 96px);margin:0 auto;aspect-ratio:16/9;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgb(20 50 90/.12),0 24px 60px -12px rgb(20 50 90/.4)}
+.bento .fold{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:#ece7f6}
+.bento .fold>div:first-child{padding-right:0;align-self:center;padding-bottom:48px}
+/* La note de Point refaite au point près : tailles, espaces et gris relevés sur une photo de l’app (scène « replis » de tourner.sh). */
+.note-page{--x:64px;margin:48px 48px 0;padding:0 var(--x) 34px;min-height:480px;background:#fff;color:#272727;border-radius:26px 26px 0 0;overflow:clip;box-shadow:0 0 0 1px rgb(60 40 110/.1),0 24px 60px -12px rgb(60 40 110/.32)}
+.note-page .bar{width:calc(100% + 2*var(--x));max-width:none;margin-inline:calc(-1*var(--x))}
+.bento .note-page .title{margin:20px 0 11px;font-size:30px;font-weight:700;letter-spacing:normal;line-height:40px}
+.note-page .prop{width:150px}
+.fold-item{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;margin-top:32px;font-size:21px}
+.prop+.fold-item{margin-top:22px}
+.fold-item button{display:grid;align-content:center;height:44px;margin:-7px 0 -7px -8px;padding:0 0 0 12px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.fold-item h4{margin:0;font-size:1em;font-weight:600;line-height:30px}
+.fold-item [contenteditable]{min-width:1em;outline:0;caret-color:var(--accent);cursor:text}
+.inside{grid-column:2;display:grid;grid-template-rows:minmax(0,0fr);overflow:hidden;visibility:hidden;font-size:15px;line-height:24px}
+.inside>div{min-height:0}.inside>div>:first-child{padding-top:8px}.inside>div>ul:first-child{padding-top:5px}
+.bento .inside p{margin:0}
+.inside li{position:relative;padding-left:28px;line-height:30px}
+.inside li::before{content:"";position:absolute;left:8px;top:11.5px;width:6px;height:6px;border-radius:50%;background:#f09343}
+[aria-expanded=true]~.inside{grid-template-rows:minmax(0,1fr);visibility:visible}
+.bento .night picture{flex:1;position:relative}
+.bento .night img{position:absolute;left:34px;top:0;height:100%;width:auto;max-width:none;object-fit:cover;object-position:left top;border-radius:14px 0 0 0;box-shadow:0 0 0 1px #4b423d}
+.bento .peach .phone{width:74%;margin:0 auto -90%}
+.bento .leaf picture{flex:1;display:flex;margin:0 0 0 34px;background:#fff;border-radius:16px 0 0 0;overflow:hidden;box-shadow:0 20px 44px -16px rgb(30 60 20/.35)}
+.bento .leaf img{flex:none;width:118%;max-width:none;margin:auto 0}
+
+/* Appareils */
+/* Le style : une seule interface. La capture est sans couleur ; un calque découpé par « -teinte.png » la remet, dans la teinte --c.
+   Le masque est en SVG, dans la page : Safari ne charge pas un masque CSS quand la page est ouverte depuis un fichier. */
+@property --c{syntax:"<color>";inherits:true;initial-value:#ff8d28}
+.colors{padding-top:clamp(88px,12vw,168px)}
+.colors .head{padding-inline:24px}
+.orange{--c:#ff8d28}.yellow{--c:#fcb827}.green{--c:#34c759}.blue{--c:#0088ff}.purple{--c:#cb30e0}.pink{--c:#ff2d55}
+.look{--c:#ff8d28;position:relative;width:min(1240px,100vw - 48px);height:clamp(400px,47vw,620px);margin:auto;border-radius:var(--r);overflow:clip;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 48%,#fff),var(--c) 82%);transition:--c .45s}
+.look .mac{position:absolute;top:9%;left:5%;width:76%;border-radius:clamp(9px,1.2vw,15px);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(42 16 6/.14),0 24px 60px -12px rgb(42 16 6/.45)}
+.look .phone{position:absolute;right:5%;bottom:-6%;width:21%}
+.look img{width:100%}
+.layer{position:relative}.layer.gone{position:absolute;inset:0;z-index:1}
+.layer i{position:absolute;inset:0;overflow:hidden}
+.layer svg{display:block;width:100%;height:100%;fill:var(--c)}.layer mask{mask-type:alpha}
+.phone .layer{display:flow-root}
+.phone .layer i{margin:3%;border-radius:15.4% / 7.1%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tune{display:flex;flex-wrap:wrap;justify-content:center;gap:24px clamp(28px,4.4vw,64px);margin:30px auto 0;padding-inline:20px}
+.any{margin:22px auto 0;padding-inline:20px;text-align:center;font-size:.95rem;color:var(--soft);text-wrap:balance}
+.tune fieldset{margin:0;padding:0;border:0}.tune fieldset>div{display:flex;justify-content:center}
+.tune label{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;min-width:54px;padding:6px 3px;font-size:.88rem;font-weight:600;color:var(--soft);white-space:nowrap;cursor:pointer}
+.tune input{appearance:none;-webkit-appearance:none;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(42 16 6/.2);cursor:pointer;transition:box-shadow .2s}
+.tune input:checked,.own-hue.on input{box-shadow:inset 0 0 0 1px rgb(42 16 6/.2),0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.tune input:focus-visible{outline-offset:8px;border-radius:50%}
+.tune label:has(:checked),.own-hue.on{color:var(--ink)}
+.own-hue input{background:conic-gradient(#ff2d55,#ff8d28,#fcb827,#34c759,#08f,#cb30e0,#ff2d55)}
+.own-hue.on input{background:var(--c)}
+.own-hue ::-webkit-color-swatch-wrapper{padding:0}.own-hue ::-webkit-color-swatch{opacity:0}.own-hue ::-moz-color-swatch{opacity:0}
+.faces label{min-width:66px}
+.faces input{width:54px;border-radius:11px;background:#fff}
+.faces input:focus-visible{border-radius:11px}
+.faces b{position:absolute;top:6px;height:34px;line-height:34px;font-size:1.18rem;font-weight:600;color:var(--ink);pointer-events:none}
+.arrondie b{font-family:ui-rounded,"SF Pro Rounded",system-ui}.serif b{font-family:ui-serif,"New York",Georgia,serif}.mono b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.papers .blanc{--c:#fff}.papers .creme{--c:#fbf1de}.papers .brume{--c:#e6eef5}.papers .nuit{--c:#1e1e1e}
+.devices{margin-top:clamp(88px,12vw,168px);background:linear-gradient(#fff1e2,#ffdab4);overflow:clip;display:flow-root}
+.devices .band{padding-bottom:0}
+.pair{position:relative;width:min(1000px,100%);margin:auto;padding-right:7%}
+.tablet{padding:1.9%;border-radius:4.2% / 5.5%;background:#17110e;box-shadow:0 0 0 1.5px #6e615a,0 50px 90px -30px rgb(74 24 0/.6);margin-bottom:-9%}
+.tablet picture{display:block;border-radius:2.6% / 3.4%;overflow:hidden}
+.tablet img{width:100%}
+.pair .phone{position:absolute;right:0;bottom:3%;width:23%}
+
+/* Journal : un ciel du soir derrière la page du jour */
+.day{border-radius:var(--r);overflow:clip;padding:clamp(28px,5vw,64px) clamp(20px,8vw,112px) 0;background:linear-gradient(#a9c8e6,#dfe3e6 46%,#ffd3a6)}
+.day img{width:100%;aspect-ratio:2200/1390;object-fit:cover;object-position:top;border-radius:clamp(9px,1.2vw,15px) clamp(9px,1.2vw,15px) 0 0;box-shadow:0 0 0 1px rgb(42 16 6/.12),0 24px 60px -12px rgb(30 50 80/.45)}
+.day+.more{margin-top:clamp(32px,4vw,52px)}
+
+/* Depuis Notion */
+.move{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,5vw,72px);align-items:center}
+.move .head{margin-bottom:36px}.move h2{font-size:clamp(2.15rem,4.2vw,3.5rem)}
+.move ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.move ol li{position:relative;padding:0 0 22px 52px;color:var(--soft);font-size:1.1rem;line-height:1.45;counter-increment:n;text-wrap:pretty}
+.move ol li::before{content:counter(n);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffe3c6;color:var(--ink);font-weight:650;font-size:1rem}
+.move ol li b{display:block;color:var(--ink);font-weight:650}
+.move ol+p{color:var(--soft);text-wrap:pretty}
+.arrival{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--cover)}
+
+/* Les agents : la vraie fenêtre des réglages, dans le même cadre que l’arrivée de Notion */
+.can{display:grid;gap:22px;margin-bottom:26px}
+.can li{position:relative;padding-left:52px;color:var(--soft);font-size:1.1rem;line-height:1.45;text-wrap:pretty}
+.can svg{position:absolute;left:0;top:-2px;width:32px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.can b{display:block;color:var(--ink);font-weight:650}
+.can+p{color:var(--soft);text-wrap:pretty}
+.panel{aspect-ratio:1/1;border-radius:var(--r);overflow:clip;padding:clamp(28px,4.4vw,60px) clamp(28px,6vw,84px) 0;background:linear-gradient(165deg,#ffd9b0,#ffb469)}
+.panel img{width:100%;border-radius:clamp(12px,1.4vw,18px);box-shadow:0 0 0 1px rgb(42 16 6/.12),0 24px 60px -12px rgb(42 16 6/.45)}
+
+/* Et aussi */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,56px)}
+.more svg{display:block;width:32px;margin-bottom:12px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.more li{color:var(--soft);font-size:1.1rem;line-height:1.45;text-wrap:pretty}
+.more b{color:var(--ink);font-weight:650}
+/* Les autres propriétés : la fenêtre de Point, coupée en bas. Mêmes colonnes que la liste au-dessus. */
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:20px clamp(28px,4vw,56px);margin-top:clamp(32px,4vw,52px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #ead9ca;color:var(--soft);font-size:1.1rem;line-height:1.45}
+.props b{color:var(--ink);font-weight:650}
+.props picture{grid-column:2/-1;overflow:clip;border-radius:var(--r);padding:clamp(20px,4vw,48px) clamp(20px,4vw,48px) 0;background:linear-gradient(#ffe0bd,#ffc48a)}
+.props img{width:100%;border-radius:clamp(9px,1.2vw,15px) clamp(9px,1.2vw,15px) 0 0;box-shadow:0 0 0 1px rgb(42 16 6/.12),0 24px 60px -12px rgb(110 36 0/.45)}
+
+/* Questions */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px);padding-bottom:clamp(88px,12vw,168px)}
+.ask h2{font-size:clamp(2rem,4vw,3.25rem)}
+.ask .head{margin:0}
+details{border-bottom:1px solid #ead9ca}
+summary{display:flex;align-items:center;gap:16px;padding:22px 0;font-size:1.22rem;font-weight:650;letter-spacing:-.015em;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+/* Le triangle des titres repliables de Point, à gauche du titre et plus petit que lui : il tourne d’un quart de tour. */
+summary::before,.fold-item button::before{content:"";flex:none;width:.68em;height:.68em;background:currentColor;opacity:.75;forced-color-adjust:none;--tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1.5 2.4v15.2a1.5 1.5 0 0 0 2.2 1.3l15-7.6a1.5 1.5 0 0 0 0-2.6l-15-7.6a1.5 1.5 0 0 0-2.2 1.3Z'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--tri);mask:var(--tri);transition:rotate .3s var(--ease)}
+details[open]>summary::before,.fold-item [aria-expanded=true]::before{rotate:90deg}
+.fold-item button::before{width:.5em;height:.5em}
+.fold-item button:hover::before{opacity:1}
+/* La réponse se déplie. Safari n’anime ni une hauteur automatique, ni « content-visibility » à la fermeture : d’où la grille et « visibility ». */
+@media(prefers-reduced-motion:no-preference){
+  details::details-content{display:grid;grid-template-rows:minmax(0,0fr);overflow:hidden;content-visibility:visible;visibility:hidden;transition:grid-template-rows .35s var(--ease),visibility .35s}
+  details[open]::details-content{grid-template-rows:minmax(0,1fr);visibility:visible}
+  .inside{transition:grid-template-rows .35s var(--ease),visibility .35s}
+  [aria-expanded=true]~.inside{transition:grid-template-rows .35s var(--ease)}
+}
+.faq p{max-width:62ch;padding:0 0 26px 30px;color:#5e483d}
+
+/* La fin */
+.end{background:repeating-linear-gradient(#0000 0 43px,rgb(168 71 0/.09) 43px 44px),linear-gradient(#fff,#ffe6cb)}
+.end .intro{padding-block:clamp(88px,11vw,150px)}
+.end img{width:clamp(168px,20vw,248px);margin-bottom:26px;filter:drop-shadow(0 22px 26px rgb(110 36 0/.4))}
+.beta{width:min(560px,100%);margin-top:40px;padding:36px 28px 0;border-radius:var(--r);background:#fff;text-align:left;box-shadow:0 0 0 1px rgb(42 16 6/.08),0 24px 60px -24px rgb(110 36 0/.45)}
+/* Tally laisse 8 px de chaque côté de ses champs : le titre s’aligne dessus.
+   La hauteur du cadre est fixe : la mesurer de nouveau (trois largeurs) si les questions changent dans Tally. */
+.beta>:not(iframe){padding-inline:8px}
+.beta iframe{display:block;width:100%;height:430px;border:0}
+.end .get{margin-top:24px}
+.end .intro p{margin:20px 0 0;font-size:1rem}.end .beta p{margin:8px 0 12px;color:var(--soft)}.end .beta .fine{margin:0 0 28px;font-size:.84rem;text-wrap:pretty;overflow-wrap:anywhere}
+
+/* Confidentialité */
+.legal{max-width:calc(66ch + 48px);margin-inline:auto;padding:clamp(120px,15vh,168px) 24px clamp(72px,9vw,120px)}
+.legal h1{font-size:clamp(2.15rem,5.2vw,3.4rem)}
+.legal h2{margin-top:44px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
+.legal p{margin-top:12px;overflow-wrap:anywhere}
+.legal .lead{margin-top:20px;font-size:1.2rem;color:var(--soft)}.legal .date{margin-top:44px;color:var(--soft)}
+footer{background:var(--ink);color:#dcc0ac;padding:44px max(24px,calc((100vw - 1192px)/2)) max(44px,env(safe-area-inset-bottom));font-size:.94rem}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin-bottom:22px}
+footer b{color:var(--ivory);margin-right:8px}
+footer nav{display:flex;flex-wrap:wrap;margin-left:-10px}
+footer nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}footer nav a:hover{text-decoration:underline}
+footer>p{max-width:92ch;font-size:.72rem}
+.hero :focus-visible{outline-color:var(--ink)}
+.dark :focus-visible,footer :focus-visible{outline-color:#ffb469}
+
+/* Tablette */
+@media(max-width:960px){
+  .links{display:none}
+  .film,.ask,.move{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .film .screen{order:-1}
+  .tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;margin-inline:-24px;padding:2px 24px 6px;scrollbar-width:none;align-items:start}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{border-radius:99px;padding:10px 20px;min-height:48px;background:#fbf4ed}
+  .tabs b{font-size:1.05rem}.tabs span,.tabs [aria-selected=true] span{display:none}
+  .legend{display:block}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento .fold{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .bento .leaf{grid-column:1/-1;min-height:400px}.bento .leaf img{width:min(118%,560px)}
+  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Plus étroit : la partie vide de la note, à droite, s’efface pour que le texte reste lisible. */
+  .props img{aspect-ratio:800/740;object-fit:cover;object-position:left}
+}
+.legend{margin:0;padding:0 4px;font-size:1.08rem;color:#5e483d;min-height:3em}
+@media(min-width:961px){.legend{display:none}}
+/* Téléphone */
+@media(max-width:680px){
+  :root{--r:22px}
+  .band{padding-inline:20px}
+  .lang span{display:none}
+  .tabs{margin-inline:-20px;padding-inline:20px}
+  h1{font-size:clamp(3rem,15.5vw,5rem)}
+  .intro{padding:112px 34px 0}
+  .intro .actions{width:100%}.intro .btn{width:min(100%,340px)}
+  .window{display:none}
+  .stage{width:auto;padding-bottom:0}
+  .stage .phone{position:relative;right:auto;width:68vw;margin:auto}
+  .duo{--g:22px}
+  .sheet{--u:calc(var(--w)/1206);aspect-ratio:1206/1760}
+  .note button{--at:var(--m);--left:85;width:calc(850*var(--u));height:calc(95*var(--u))}
+  .note button::before{background-image:image-set(url(medias/en/note-iphone-b.avif) type("image/avif"),url(medias/en/note-iphone-b.jpg) type("image/jpeg"))}
+  :lang(fr) .note button::before{background-image:image-set(url(medias/fr/note-iphone-b.avif) type("image/avif"),url(medias/fr/note-iphone-b.jpg) type("image/jpeg"))}
+  .file p{--at:var(--m);left:58px;font-size:calc((100cqw - 66px)/23);line-height:1.4}.file .long{white-space:pre-wrap}
+  .seg [data-x="50"]{display:none}
+  .seg button{padding:0 26px}
+  .screen{aspect-ratio:5/4}
+  .bento,.more,.props{grid-template-columns:minmax(0,1fr)}.props picture{grid-column:auto}
+  .bento article{min-height:460px}
+  .bento .wide>div:first-child,.bento article>div:first-child{padding:30px 26px 24px}
+  /* La liste sort du cadre : les volets et leurs onglets restent lisibles. */
+  .bento .clip{width:calc(100% - 26px);margin:0 0 0 26px;aspect-ratio:5/4;border-radius:14px 0 0 0}.bento .clip video{object-position:right}
+  .bento .night img{left:26px}.bento .leaf{min-height:400px}.bento .leaf picture{margin-left:26px}
+  .bento .peach .phone{width:78%}
+  .look{width:calc(100vw - 40px);height:min(94vw,470px)}
+  .look .mac{top:26px;left:20px;width:182%}
+  .look .phone{width:54%;right:16px;bottom:-30%}
+  .tune{gap:10px 0;margin-top:18px;padding-inline:12px}.tune fieldset{width:100%}
+  .tune label{min-width:0;flex:0 1 50px;font-size:.8rem}.faces label,.papers label{flex-basis:70px}
+  .pair{padding-right:0;width:135%;margin-left:-6%}
+  .pair .phone{right:22%;width:27%}
+  .more{gap:24px}
+  .beta{padding:28px 20px 0}.beta iframe{height:454px}
+  .day{padding:26px 22px 0}.day img{aspect-ratio:1100/1500;object-position:right top;border-radius:12px 12px 0 0}
+  .finder img{aspect-ratio:740/668;object-fit:cover;object-position:left top;border-radius:28px}
+  .arrival{aspect-ratio:6/7}
+  .faq summary{font-size:1.1rem}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .bento .fold{display:block}.bento .fold>div:first-child{padding-right:26px}
+  /* La barre s’arrête avant la recherche : elle garde sa vraie taille. */
+  .note-page{--x:22px;margin:0 20px}.note-page .bar{width:230px;height:55px;object-fit:cover;object-position:left}.bento .note-page .title{font-size:28px;line-height:34px}.inside{font-size:16px}
+  .panel{aspect-ratio:6/7}
+}
+/* Mouvement : au défilement, quelques images avancent un peu moins vite que leur cadre, puis se posent. */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    /* La couverture : le Mac s’attarde, l’iPhone passe devant. */
+    .stage .phone,.window{animation:lift linear both;animation-timeline:scroll();animation-range:0 90vh}
+    .stage .phone{--d:-84px}.window{display:block;--d:26px}
+    @keyframes lift{to{transform:translateY(var(--d))}}
+    /* Chaque image finit exactement à sa place : rien n’est coupé une fois la section au milieu de l’écran. */
+    .finder,.panel picture,.day picture,.look .mac,.look .phone,.bento .night picture,.pair .phone,.end picture{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    @keyframes rise{from{transform:translateY(var(--d))}}
+    .finder{--d:56px}.panel picture,.day picture{display:block;--d:96px}
+    .look .mac{--d:40px}.look .phone{--d:150px}
+    .bento .night picture{--d:44px}
+    .pair .phone{--d:110px}.end picture{display:block;--d:48px}
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.nav{background:#fffaf4;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--soft:#4a3429}}
+/* Petit téléphone : les questions de Tally prennent plus de lignes. */
+@media(max-width:429px){.beta iframe{height:502px}}
+@media(max-width:374px){.beta iframe{height:525px}}
