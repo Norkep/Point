@@ -57,6 +57,7 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,monospace}
 .intro p{max-width:33em;margin:26px 0 32px;font-size:clamp(1.08rem,1.6vw,1.35rem);line-height:1.45;text-wrap:balance}
 .nb{white-space:nowrap}
 .stage{position:relative;width:min(1160px,90vw);margin:clamp(44px,6vw,76px) auto 0;padding-bottom:clamp(20px,4vw,56px)}
+.window{display:block}
 .window img{width:100%;border-radius:clamp(10px,1.75vw,21px);box-shadow:0 0 0 1px rgb(60 20 0/.10),0 50px 100px -24px rgb(74 24 0/.4),0 18px 40px -14px rgb(74 24 0/.24)}
 /* Proportions d’un iPhone : bord de 3 % de la largeur, coins et îlot mesurés sur l’écran de 402 × 874 points. */
 .phone{position:relative;display:flow-root;border-radius:17.4% / 8.3%;background:#0c0807;box-shadow:0 0 0 1.5px #4d433d,0 0 0 2.5px #93867d,0 40px 70px -18px rgb(50 16 0/.6)}
@@ -355,7 +356,7 @@ footer>p{max-width:92ch;font-size:.72rem}
   @supports(animation-timeline:view()){
     /* La couverture : le Mac s’attarde, l’iPhone passe devant. */
     .stage .phone,.window{animation:lift linear both;animation-timeline:scroll();animation-range:0 90vh}
-    .stage .phone{--d:-84px}.window{display:block;--d:26px}
+    .stage .phone{--d:-84px}.window{--d:26px}
     @keyframes lift{to{transform:translateY(var(--d))}}
     /* Chaque image finit exactement à sa place : rien n’est coupé une fois la section au milieu de l’écran. */
     .finder,.panel picture,.day picture,.look .mac,.look .phone,.bento .night picture,.pair .phone,.end picture{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
