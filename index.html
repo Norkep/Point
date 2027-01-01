@@ -27,7 +27,10 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="application-name" content="Point">
 <meta name="apple-mobile-web-app-title" content="Point">
-<meta name="theme-color" content="#ffb469">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#ffb469" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#6b4523" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://point.maeljallais.com/">
 <meta property="og:locale" content="en_US">
@@ -130,11 +133,13 @@
   <div class="stage">
     <picture class="window">
       <source media="(max-width:680px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/mac-week-end-sombre-1280.avif 1280w, medias/en/mac-week-end-sombre.avif 2560w" sizes="min(1160px, 90vw)">
       <source type="image/avif" srcset="medias/en/mac-week-end-1280.avif 1280w, medias/en/mac-week-end.avif 2560w" sizes="min(1160px, 90vw)">
       <img src="medias/en/mac-week-end.jpg" width="2560" height="1600" fetchpriority="high" alt="Point on Mac: folders and notes on the left, and on the right the note “Spring launch”, with its status, its due date and its timeline.">
     </picture>
     <div class="phone">
       <picture>
+        <source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/iphone-note-sombre.avif">
         <source type="image/avif" srcset="medias/en/iphone-note.avif">
         <img src="medias/en/iphone-note.jpg" width="800" height="1740" alt="The same note on iPhone, with its checklist.">
       </picture>
@@ -153,8 +158,10 @@
     <div class="pane note" role="group" aria-label="The note in Point">
       <div class="sheet">
         <picture>
+          <source media="(max-width:680px) and (prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/note-iphone-a-sombre.avif">
           <source media="(max-width:680px)" type="image/avif" srcset="medias/en/note-iphone-a.avif">
           <source media="(max-width:680px)" srcset="medias/en/note-iphone-a.jpg">
+          <source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/note-mac-a-sombre.avif">
           <source type="image/avif" srcset="medias/en/note-mac-a.avif">
           <img loading="lazy" src="medias/en/note-mac-a.jpg" width="2080" height="1216" alt="The note “Weekend at Lac Blanc” open in Point: its tags, its location, a checklist with three items and a callout.">
         </picture>
@@ -217,7 +224,7 @@
       <p>The first time you open Point, you choose a folder. Your notes live there, with their images.</p>
     </div>
     <div class="own">
-      <picture class="finder"><source type="image/avif" srcset="medias/en/finder.avif"><img loading="lazy" src="medias/en/finder.jpg" width="1920" height="744" alt="The Notes folder in a Finder window. Travel is open: it holds Weekend at Lac Blanc.md, Weekend by the numbers.md and the image summits.jpg."></picture>
+      <picture class="finder"><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/finder-sombre.avif"><source type="image/avif" srcset="medias/en/finder.avif"><img loading="lazy" src="medias/en/finder.jpg" width="1920" height="744" alt="The Notes folder in a Finder window. Travel is open: it holds Weekend at Lac Blanc.md, Weekend by the numbers.md and the image summits.jpg."></picture>
       <dl class="facts">
         <div><dt>No account</dt><dd>Open the app and write.</dd></div>
         <div><dt>No server</dt><dd>Your notes stay with you.</dd></div>
@@ -242,7 +249,7 @@
     </ul>
     <p>Point never sends your notes to anyone. Only what your agent reads is passed on to the company behind it, such as Anthropic for Claude.</p>
   </div>
-  <div class="panel"><picture><source type="image/avif" srcset="medias/en/agents.avif"><img loading="lazy" src="medias/en/agents.jpg" width="1120" height="1476" alt="Point’s settings, Agents tab. Claude and Codex are connected, and a configuration is ready to copy for other agents."></picture></div>
+  <div class="panel"><picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/agents-sombre.avif"><source type="image/avif" srcset="medias/en/agents.avif"><img loading="lazy" src="medias/en/agents.jpg" width="1120" height="1476" alt="Point’s settings, Agents tab. Claude and Codex are connected, and a configuration is ready to copy for other agents."></picture></div>
 </section>
 
 <section class="band" id="details">
@@ -257,9 +264,9 @@
     <article class="wide fold">
       <div><h3>Headings that fold away</h3><p>Type <kbd>/</kbd> and choose “Toggle heading”. Click the arrow to open or close a heading. Try it, and change the text if you like.</p></div>
       <div class="note-page">
-        <img class="bar" loading="lazy" src="medias/en/note-barre.jpg" width="1136" height="110" alt="">
+        <picture><source media="(prefers-color-scheme:dark)" srcset="medias/en/note-barre-sombre.jpg"><img class="bar" loading="lazy" src="medias/en/note-barre.jpg" width="1136" height="110" alt=""></picture>
         <p class="title">Weekend at Lac Blanc</p>
-        <img class="prop" loading="lazy" src="medias/en/note-propriete.jpg" width="300" height="50" alt="">
+        <picture><source media="(prefers-color-scheme:dark)" srcset="medias/en/note-propriete-sombre.jpg"><img class="prop" loading="lazy" src="medias/en/note-propriete.jpg" width="300" height="50" alt=""></picture>
         <div class="fold-item"><button type="button" aria-expanded="true" aria-controls="pli-1" aria-labelledby="titre-1"></button><h4 id="titre-1" contenteditable="plaintext-only" spellcheck="false">What to pack</h4><div class="inside" id="pli-1"><div contenteditable="true" spellcheck="false"><ul><li>Sleeping bag and liner</li><li>Headlamp</li><li>Two liters of water each</li></ul></div></div></div>
         <div class="fold-item"><button type="button" aria-expanded="false" aria-controls="pli-2" aria-labelledby="titre-2"></button><h4 id="titre-2" contenteditable="plaintext-only" spellcheck="false">The way up</h4><div class="inside" id="pli-2"><div contenteditable="true" spellcheck="false"><p>Leaving Argentière at dawn. Three hours of climbing to the hut, with a break at the chalets.</p></div></div></div>
         <div class="fold-item"><button type="button" aria-expanded="false" aria-controls="pli-3" aria-labelledby="titre-3"></button><h4 id="titre-3" contenteditable="plaintext-only" spellcheck="false">If it rains</h4><div class="inside" id="pli-3"><div contenteditable="true" spellcheck="false"><p>We stay in the valley: the museum in the morning, fondue in the evening.</p></div></div></div>
@@ -271,28 +278,28 @@
     </article>
     <article class="peach">
       <div><h3>Properties, in plain text</h3><p>Tags, status, date, location, weather. They are written at the top of the file.</p></div>
-      <div class="phone"><picture><source type="image/avif" srcset="medias/en/iphone-proprietes.avif"><img loading="lazy" src="medias/en/iphone-proprietes.jpg" width="800" height="1740" alt="A note’s properties on iPhone: the tags travel and mountains, and a location, Refuge du Lac Blanc, Chamonix."></picture></div>
+      <div class="phone"><picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/iphone-proprietes-sombre.avif"><source type="image/avif" srcset="medias/en/iphone-proprietes.avif"><img loading="lazy" src="medias/en/iphone-proprietes.jpg" width="800" height="1740" alt="A note’s properties on iPhone: the tags travel and mountains, and a location, Refuge du Lac Blanc, Chamonix."></picture></div>
     </article>
     <article class="leaf">
       <div><h3>Formulas, properly typeset</h3><p>LaTeX in the text or as a block. A note’s variables work in its calculations.</p></div>
-      <picture><source type="image/avif" srcset="medias/en/formule.avif"><img loading="lazy" src="medias/en/formule.jpg" width="940" height="440" alt="The formula for walking time, then the distance and climb variables used in a calculation."></picture>
+      <picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/formule-sombre.avif"><source type="image/avif" srcset="medias/en/formule.avif"><img loading="lazy" src="medias/en/formule.jpg" width="940" height="440" alt="The formula for walking time, then the distance and climb variables used in a calculation."></picture>
     </article>
   </div>
 </section>
 
 <section class="band" id="tabs">
   <div class="head">
-    <h2>Five tabs. <br>60&nbsp;MB.</h2>
+    <h2>Five tabs. <br>75&nbsp;MB.</h2>
     <p>Point closes the notes you’re not looking at, and opens them again when you come back. One more tab weighs almost nothing.</p>
   </div>
   <div class="versus">
     <dl aria-live="polite">
-      <div class="ours" style="--v:60"><dt>Point</dt><dd><b data-mo="60 60 60">60</b>&nbsp;MB</dd></div>
+      <div class="ours" style="--v:75"><dt>Point</dt><dd><b data-mo="75 75 75">75</b>&nbsp;MB</dd></div>
       <div style="--v:110"><dt>Apple Notes <small>a single window</small></dt><dd><b>110</b>&nbsp;MB</dd></div>
       <div style="--v:245"><dt>Obsidian</dt><dd><b data-mo="220 235 245">245</b>&nbsp;MB</dd></div>
     </dl>
     <div class="seg" role="group" aria-label="Number of open tabs"><button type="button" data-tabs="0" aria-pressed="false">1&nbsp;tab</button><button type="button" data-tabs="1" aria-pressed="false">3&nbsp;tabs</button><button type="button" data-tabs="2" aria-pressed="true">5&nbsp;tabs</button></div>
-    <p>Memory used on an M4&nbsp;Max Mac, about ten seconds after opening, in a 1000&nbsp;×&nbsp;660&nbsp;point window. It then grows with use. Point&nbsp;1.0 and Obsidian&nbsp;1.16.2, with no plugins and all processes added up, with the same 84&nbsp;notes. Notes&nbsp;4.13 with my own notes. macOS&nbsp;27.2, December&nbsp;2026. Figures are rounded.</p>
+    <p>Memory used on an M4&nbsp;Max Mac, about ten seconds after opening, in a 1000&nbsp;×&nbsp;660&nbsp;point window. It then grows with use. Point&nbsp;1.0 and Obsidian&nbsp;1.16.2, with no plugins and all processes added up, with the same 84&nbsp;notes. Notes&nbsp;4.13 with my own notes. macOS&nbsp;27.2. Point was measured on January&nbsp;1, 2027, the others in December&nbsp;2026. Figures are rounded.</p>
   </div>
 </section>
 
@@ -302,16 +309,16 @@
     <p>Add the Location and Weather properties to today’s page. Point writes down where you are and what the weather is like.</p>
   </div>
   <div class="day">
-    <picture><source type="image/avif" srcset="medias/en/journal-1280.avif 1280w, medias/en/journal.avif 2200w" sizes="(max-width:680px) 150vw, min(1016px, 84vw)"><img loading="lazy" src="medias/en/journal.jpg" width="2200" height="1600" alt="A journal page in Point on Mac. At the top, the date, the location with its coordinates and the current weather, then the story of the day and a photo."></picture>
+    <picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/journal-sombre-1280.avif 1280w, medias/en/journal-sombre.avif 2200w" sizes="(max-width:680px) 150vw, min(1016px, 84vw)"><source type="image/avif" srcset="medias/en/journal-1280.avif 1280w, medias/en/journal.avif 2200w" sizes="(max-width:680px) 150vw, min(1016px, 84vw)"><img loading="lazy" src="medias/en/journal.jpg" width="2200" height="1600" alt="A journal page in Point on Mac. At the top, the date, the location with its coordinates and the current weather, then the story of the day and a photo."></picture>
   </div>
   <ul class="more">
     <li><b>Location.</b> The address and coordinates of the moment. They open in Maps.</li>
     <li><b>Weather.</b> Sky, temperature, feels-like, humidity and wind.</li>
-    <li><b>Your words stay with you.</b> Apple provides the name of the place, and the weather on iPhone and iPad. On Mac, MET Norway provides the weather. For the weather, your position is rounded to one kilometer.</li>
+    <li><b>Your words stay with you.</b> Apple provides the name of the place and the weather. For the weather, your position is rounded to one kilometer.</li>
   </ul>
   <div class="props">
     <p><b>And many other properties.</b> A status, tags, a date, a checkbox, a number, a link or text. Name them as you like.</p>
-    <picture><source type="image/avif" srcset="medias/en/proprietes.avif"><img loading="lazy" src="medias/en/proprietes.jpg" width="1280" height="740" alt="A note’s properties in Point on Mac. Status: In progress. Tags: travel, mountains. Departure: 6/14/2027. Hut booked: checked. People: 4. Website: https://example.com. To pack: Bring the headlamp. Below, “Add a property”."></picture>
+    <picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/proprietes-sombre.avif"><source type="image/avif" srcset="medias/en/proprietes.avif"><img loading="lazy" src="medias/en/proprietes.jpg" width="1280" height="740" alt="A note’s properties in Point on Mac. Status: In progress. Tags: travel, mountains. Departure: 6/14/2027. Hut booked: checked. People: 4. Website: https://example.com. To pack: Bring the headlamp. Below, “Add a property”."></picture>
   </div>
 </section>
 
@@ -367,8 +374,8 @@
       <p>An idea jotted down on the train is waiting at your desk. <br><b>Works with iCloud Drive.</b></p>
     </div>
     <div class="pair">
-      <div class="tablet"><picture><source type="image/avif" srcset="medias/en/ipad-1280.avif 1280w, medias/en/ipad.avif 2200w" sizes="(max-width:680px) 130vw, min(900px, 90vw)"><img loading="lazy" src="medias/en/ipad.jpg" width="2200" height="1650" alt="Point on iPad: the list of notes on the left, and on the right the note “Website redesign”, with its diagram and checkboxes."></picture></div>
-      <div class="phone"><picture><source type="image/avif" srcset="medias/en/iphone-liste.avif"><img loading="lazy" src="medias/en/iphone-liste.jpg" width="800" height="1740" alt="Point on iPhone: the list of notes, grouped by day."></picture></div>
+      <div class="tablet"><picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/ipad-sombre-1280.avif 1280w, medias/en/ipad-sombre.avif 2200w" sizes="(max-width:680px) 130vw, min(900px, 90vw)"><source type="image/avif" srcset="medias/en/ipad-1280.avif 1280w, medias/en/ipad.avif 2200w" sizes="(max-width:680px) 130vw, min(900px, 90vw)"><img loading="lazy" src="medias/en/ipad.jpg" width="2200" height="1650" alt="Point on iPad: the list of notes on the left, and on the right the note “Website redesign”, with its diagram and checkboxes."></picture></div>
+      <div class="phone"><picture><source media="(prefers-color-scheme:dark)" type="image/avif" srcset="medias/en/iphone-liste-sombre.avif"><source type="image/avif" srcset="medias/en/iphone-liste.avif"><img loading="lazy" src="medias/en/iphone-liste.jpg" width="800" height="1740" alt="Point on iPhone: the list of notes, grouped by day."></picture></div>
     </div>
   </div>
 </section>

@@ -6,7 +6,9 @@ const words = {
   fr: { note: 'La note seule', file: 'Le fichier seul', both: n => `La note sur ${n} %, le fichier sur le reste`, own: 'la vôtre', style: (c, p, f) => `Couleur : ${c}. Police : ${p}. Fond : ${f}.`, play: 'Lire la vidéo', pause: 'Mettre la vidéo en pause' },
   en: { note: 'The note only', file: 'The file only', both: n => `The note on ${n}%, the file on the rest`, own: 'yours', style: (c, p, f) => `Color: ${c}. Font: ${p}. Paper: ${f}.`, play: 'Play the video', pause: 'Pause the video' },
 }[document.documentElement.lang];
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 680px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 680px)'), dark = matchMedia('(prefers-color-scheme: dark)');
+// De nuit, chaque film a sa version, filmée dans Point en mode sombre.
+const film = name => `${medias}${name}${dark.matches ? '-sombre' : ''}`;
 
 // La langue choisie est retenue : l’adresse principale ne renvoie plus vers l’autre. L’endroit de la page est gardé.
 const tongue = $('.lang');
@@ -69,7 +71,7 @@ const look = $('.look'), tune = $('.tune'), own = $('.own-hue'), free = $('input
 const views = [['mac', $('.look .mac')], ['iphone', $('.look .phone')]];
 const picked = name => $(`[name=${name}]:checked`, tune);
 const says = input => input.parentElement.lastElementChild.textContent.toLowerCase();
-let shown = 'systeme-blanc', turn = 0;
+let shown = 'systeme-blanc', turn = 0, chosen = false;
 function tint() {
   const hue = picked('couleur');
   own.classList.toggle('on', !hue); own.style.setProperty('--c', free.value);
@@ -101,9 +103,21 @@ function restyle() {
   const hue = picked('couleur');
   $('#style-dit').textContent = words.style(hue ? says(hue) : words.own, says(picked('police')), says(picked('fond')));
 }
-tune.onchange = e => { if (e.target !== free) restyle(); };
+tune.onchange = e => { if (e.target.name === 'fond') chosen = true; if (e.target !== free) restyle(); };
 free.oninput = free.onclick = () => { const hue = picked('couleur'); if (hue) hue.checked = false; restyle(); };
 tint();
+// De nuit, le fond de départ est Nuit, tant que personne n’en a choisi un autre.
+function evening() {
+  const paper = dark.matches ? 'nuit' : 'blanc';
+  if (chosen || picked('fond').value === paper) return;
+  $(`[name=fond][value=${paper}]`, tune).checked = true;
+  shown = `${picked('police').value}-${paper}`; turn++;
+  views.forEach(([device, view]) => {
+    const layer = $('.layer:not(.gone)', view), file = `${medias}style-${device}-${shown}`;
+    $('source', layer).srcset = `${file}.avif`; $('img', layer).src = `${file}.jpg`; $('image', layer).setAttribute('href', `${file}-teinte.png`);
+  });
+}
+dark.addEventListener('change', evening); evening();
 
 // Un film : lu seulement quand il est à l’écran, arrêté et relancé par son bouton.
 function player(box) {
@@ -121,7 +135,7 @@ function player(box) {
 const screen = $('.screen'), { video, play } = player(screen), tabs = $$('[role=tab]');
 const legend = document.createElement('p'); legend.className = 'legend'; screen.after(legend);
 // Avant la lecture : la première image, pour que rien ne saute. Sans animation : la dernière, qui montre le résultat.
-const still = film => `${medias}${film}${calm.matches ? '' : '-debut'}.jpg`;
+const still = name => `${film(name)}${calm.matches ? '' : '-debut'}.jpg`;
 function show(tab, focus) {
   tabs.forEach(t => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
   legend.innerHTML = $('span', tab).innerHTML;
@@ -129,12 +143,12 @@ function show(tab, focus) {
   if (narrow.matches || innerWidth <= 960) { const row = tab.parentElement; row.scrollTo({ left: tab.offsetLeft - row.clientWidth / 2 + tab.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }
   if (video.dataset.film === tab.dataset.film) return;
   video.dataset.film = tab.dataset.film;
-  video.poster = still(tab.dataset.film); video.src = `${medias}${tab.dataset.film}.mp4`;
+  video.poster = still(tab.dataset.film); video.src = `${film(tab.dataset.film)}.mp4`;
   video.setAttribute('aria-label', tab.dataset.alt);
   screen.setAttribute('aria-labelledby', tab.id);
   play();
 }
-video.dataset.film = 'ecrire'; video.poster = still('ecrire');
+video.dataset.film = 'ecrire';
 tabs.forEach((t, i) => {
   t.onclick = () => show(t);
   t.onkeydown = e => {
@@ -143,7 +157,14 @@ tabs.forEach((t, i) => {
   };
 });
 legend.innerHTML = $('span', tabs[0]).innerHTML;
-$$('.clip').forEach(clip => { const { video } = player(clip); video.poster = still(video.dataset.film); });
+// Les films de la bonne heure, au départ et quand l’appareil change de mode.
+const films = [{ video, play }, ...$$('.clip').map(player)];
+const screening = () => films.forEach(({ video, play }) => {
+  const src = `${film(video.dataset.film)}.mp4`;
+  video.poster = still(video.dataset.film);
+  if (video.src !== src) { video.src = src; play(); }
+});
+dark.addEventListener('change', screening); screening();
 
 // Les boutons de téléchargement s’activent dès que leur adresse est remplie dans les deux index.html.
 $$('[data-lien]').forEach(a => { if (a.dataset.lien) { a.href = a.dataset.lien; a.textContent = a.dataset.nom; } });
