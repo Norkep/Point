@@ -292,7 +292,7 @@ details[open]>summary::before,.fold-item [aria-expanded=true]::before{rotate:90d
 .legal{max-width:calc(66ch + 48px);margin-inline:auto;padding:clamp(120px,15vh,168px) 24px clamp(72px,9vw,120px)}
 .legal h1{font-size:clamp(2.15rem,5.2vw,3.4rem)}
 .legal h2{margin-top:44px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
-.legal p{margin-top:12px;overflow-wrap:anywhere}
+.legal p,.legal ul{margin-top:12px;overflow-wrap:anywhere}.legal ul{padding-left:1.2em}.legal li+li{margin-top:8px}
 .legal .lead{margin-top:20px;font-size:1.2rem;color:var(--soft)}.legal .date{margin-top:44px;color:var(--soft)}
 footer{background:var(--ink);color:#dcc0ac;padding:44px max(24px,calc((100vw - 1192px)/2)) max(44px,env(safe-area-inset-bottom));font-size:.94rem}
 footer div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin-bottom:22px}
