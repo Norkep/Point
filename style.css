@@ -330,7 +330,7 @@ footer>p{max-width:92ch;font-size:.72rem}
   .bento .leaf{grid-column:1/-1;min-height:400px}.bento .leaf img{width:min(118%,560px)}
   .more{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* Plus étroit : la partie vide de la note, à droite, s’efface pour que le texte reste lisible. */
-  .props img{aspect-ratio:800/740;object-fit:cover;object-position:left}
+  .props img{aspect-ratio:920/852;object-fit:cover;object-position:left}
 }
 .legend{margin:0;padding:0 4px;font-size:1.08rem;color:var(--text);min-height:3em}
 @media(min-width:961px){.legend{display:none}}
